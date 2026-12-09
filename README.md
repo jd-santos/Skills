@@ -16,7 +16,7 @@ preferences.
 | [`work-routing`](skills/work-routing/) | Choose the shortest useful workflow for discovery and implementation. |
 | [`work-contract`](skills/work-contract/) | Reconcile behavior decisions and define useful implementation outcomes in the existing work record. |
 | [`repo-commit`](skills/repo-commit/) | Review repository work and stage/commit ready changes when requested, without pushing. |
-| [`ship`](skills/ship/) | Deliver requested work through pushes and pull requests. |
+| [`ship`](skills/ship/) | Deliver requested work through pushes and pull requests, then watch the PR until it lands. |
 | [`todo-manager`](skills/todo-manager/) | Create and maintain task entries, work records, metadata, and lifecycle rules. |
 | [`commit-message-writer`](skills/commit-message-writer/) | Write concise, scope-first commit messages (requires `core-writing`). |
 | [`changelog-writer`](skills/changelog-writer/) | Write changelog entries and release notes (requires `core-writing`). |
@@ -246,7 +246,7 @@ Use the workflow and refine it when real work exposes friction.
 | Reconcile behavior, acceptance criteria, validation, and useful slices | `work-contract` |
 | Implement and validate the agreement | The executing agent |
 | Review local work and apply authorized staging, commits, and closeout | `repo-commit` |
-| Push and create/update PRs when requested | `ship` |
+| Push, create/update PRs, and watch them until merged or closed when requested | `ship` |
 | Commit prose and release notes | `commit-message-writer` and `changelog-writer` |
 
 Writing and domain-specific skills support this process without becoming new

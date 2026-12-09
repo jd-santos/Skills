@@ -10,6 +10,9 @@ unless the project adopts a versioning policy.
 
 - Track Inanna Malick's MIT-licensed `proptest-praxis` skill at a reviewed commit
   for model-based property testing and focused regression fixes.
+- Teach `ship` to watch its PR after delivery: fix failing checks, base-branch
+  conflicts, and valid review comments until a human merges or closes it, for
+  up to 7 days. It never merges, and a "watch PR N" request starts there.
 - Add `dev-brief` for cutting source material down to a message-sized ask or
   decision explanation for a developer, and add `shareable-doc-writer` for
   restructuring technical documents without losing detail. Both build on
