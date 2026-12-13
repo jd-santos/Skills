@@ -17,6 +17,7 @@
 
 ## P4: Low
 
+- [ ] [Develop and trial Pi/Herdr coordination](work/008-development-coordination/README.md). [context: small]
 - [ ] [Continue deferred workflow experiments](work/006-agent-workflow-integration/README.md#work) (follow-up umbrella; priority provisional)
 - [ ] Add medium-specific design skills that build on `core-design`
   - [ ] Add a Typst design skill
