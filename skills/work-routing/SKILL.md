@@ -1,8 +1,8 @@
 ---
 name: work-routing
-description: Routes uncertain or multi-step software work to the shortest useful process. Use when the user asks how to approach work, several consequential decisions are unsettled, or a task may need discovery, domain modeling, a spec, or implementation slices.
+description: Routes uncertain or multi-step software work to the shortest useful process. Use when the user asks how to approach work, several consequential decisions are unsettled, or a task may need discovery, domain modeling, a spec, implementation slices, or worker coordination.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   author: jdwork
   category: workflow
 ---
@@ -43,12 +43,19 @@ not prove catalog discovery or parity across hosts.
 | Domain terms, relationships, or boundaries are unclear or contested | Compare terms with code and maintained docs and clarify the disputed meaning. An available domain-modeling skill may help; name a missing specialist if requested, but ordinary clarification does not require it or grilling. |
 | A substantial behavior contract needs to travel across sessions | Use the available `work-contract` skill only when it adds value; small contracts stay in the established work record. If it is unavailable, name the gap and ask before substituting. |
 | Work needs independent implementation slices | Use the decomposition method in `work-contract`: start with one outcome-oriented checklist and real prerequisites. Consequential scope, delivery, or dependency changes require the user's decision; `todo-manager` creates approved records only when useful. |
+| The user asks to delegate work or arrange tabs and panes for development | Load [`dev-coordination`](../dev-coordination/SKILL.md) through host discovery or the available source. It owns worker placement, labels, and closeout. Use it for authorized coordination, not for every task with multiple steps. |
 | The user asks to create a project, issue, feature, or work record | Use `todo-manager` to find or create the authoritative record in the established task source. Use `work-contract` for missing behavior decisions, not another tracker or note schema. |
 | Review repository state or a branch, stage changes, or commit ready work | Use `repo-commit`. Review-only requests stay read-only; stage-only requests do not authorize commits. Local commits do not authorize delivery. |
 | Explicitly ship, push, or create/update a PR | Use `ship`, which composes `repo-commit` for necessary local preparation. Respect the requested operation; a push-only request does not authorize a PR. |
 | A very large effort still has no clear destination | Mention Wayfinder only as a possible future route if the user wants it. It is not part of the default workflow and must not introduce another tracker. |
 
 Do not recommend every route in sequence. Stop when the current route resolves the need. `grilling`, domain modeling, contract synthesis, and Wayfinder are distinct capabilities, not synonyms for planning.
+
+For a substantial kickoff with a useful independent slice, offer a concrete
+coordination option when it would help. A suggestion is not launch permission.
+Being in Herdr or having a large task does not authorize spawning workers or
+opening layout. Honor explicit tab or pane requests without requiring a special
+keyword, and preserve any applicable review policy.
 
 ### 3. Use grilling only when invoked
 

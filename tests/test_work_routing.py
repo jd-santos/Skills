@@ -69,6 +69,13 @@ class WorkRoutingSkillTests(unittest.TestCase):
         self.assertIn("Pure exploration or an unrelated question", SKILL)
         self.assertIn("An explicit read-only request still forbids task writes", SKILL)
 
+    def test_coordination_is_an_optional_route_not_launch_authority(self):
+        text = " ".join(SKILL.split())
+        self.assertIn("delegate work or arrange tabs and panes", text)
+        self.assertIn("../dev-coordination/SKILL.md", text)
+        self.assertIn("A suggestion is not launch permission", text)
+        self.assertIn("does not authorize spawning workers or opening layout", text)
+
     def test_router_does_not_depend_on_host_specific_invocation(self):
         self.assertNotIn("Skill tool", SKILL)
         self.assertNotIn("/plan", SKILL)
