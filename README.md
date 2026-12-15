@@ -15,6 +15,7 @@ preferences.
 | --- | --- |
 | [`work-routing`](skills/work-routing/) | Choose the shortest useful workflow for discovery and implementation. |
 | [`work-contract`](skills/work-contract/) | Reconcile behavior decisions and define useful implementation outcomes in the existing work record. |
+| [`dev-coordination`](skills/dev-coordination/) | Delegate bounded work, name and group Herdr workers, and close or hand them off after review. |
 | [`repo-commit`](skills/repo-commit/) | Review repository work and stage/commit ready changes when requested, without pushing. |
 | [`ship`](skills/ship/) | Deliver requested work through pushes and pull requests, then watch the PR until it lands. |
 | [`todo-manager`](skills/todo-manager/) | Create and maintain task entries, work records, metadata, and lifecycle rules. |
@@ -94,6 +95,11 @@ The planning/task companions are `work-routing`, `todo-manager`, and
 `technical-writing`. Installing the set makes these capabilities available,
 not mandatory stages. For an unrelated standalone skill, copy its whole
 directory and any companions named in its instructions.
+
+For optional Pi and Herdr coordination, copy `skills/dev-coordination/` too.
+It uses Pi's `pi-subagents` skill for native children and the [tracked `herdr`
+skill](#external-skill-installation) for visible workers. Neither runtime is required for
+ordinary development work.
 
 `grilling` is optional and used only when explicitly requested. It is not in the
 maintained-source clone until installed. To use the reviewed pin, run
@@ -244,6 +250,7 @@ Use the workflow and refine it when real work exposes friction.
 | Select the smallest useful route | `work-routing` |
 | Discover/create records and maintain task lifecycle | `todo-manager` |
 | Reconcile behavior, acceptance criteria, validation, and useful slices | `work-contract` |
+| Place, name, and close out authorized workers | `dev-coordination` |
 | Implement and validate the agreement | The executing agent |
 | Review local work and apply authorized staging, commits, and closeout | `repo-commit` |
 | Push, create/update PRs, and watch them until merged or closed when requested | `ship` |
@@ -255,6 +262,15 @@ optional way to compare complex human decisions outside chat, not a default gate
 Domain-modeling specialists may help where available; ordinary clarification
 does not depend on installing one. Wayfinder and additional supporting-document
 methods remain possible extensions, not prerequisites for using the process.
+
+### Working with Pi subagents and Herdr
+
+Most requests stay in the current session. Say “delegate a scout” for a bounded
+Pi child that reports back in FleetView, or “open a tab with panes for the fix
+and the repro” for interactive workers you can take over. Related peers share
+one named task tab, with names such as `login-fix` and `login-repro` on the
+panes. The coordinator reports what it closed, what can be closed, and what
+should stay open for follow-up.
 
 ### Task workbench
 
