@@ -1,6 +1,6 @@
 ---
 name: strategic-brainstorming
-description: Develops a defensible point of view through collaborative strategic brainstorming, then helps communicate it. Use when thinking through a messy situation, weighing approaches, challenging a recommendation, navigating stakeholder concerns, or developing the reasoning for a proposal, escalation, executive update, or difficult Q&A. Not needed for routine copyediting.
+description: Develops a defensible point of view, then helps communicate it. Use when the user asks for strategic thinking, strategic brainstorming, strategic planning, executive thinking, executive brainstorming, or executive planning; also when weighing approaches, challenging recommendations, navigating stakeholder concerns, or developing reasoning for a proposal, escalation, executive update, or difficult Q&A. Not needed for routine copyediting.
 metadata:
   version: "1.0.0"
   category: workflow
