@@ -37,6 +37,7 @@ preferences.
 | Skill | Purpose |
 | --- | --- |
 | [`ui-design`](skills/ui-design/) | Design clear, restrained, accessible application interfaces. |
+| [`write-alt-text`](skills/write-alt-text/) | Write accessible image descriptions that preserve visual jokes and references. |
 
 ### Agent tooling
 
