@@ -13,6 +13,9 @@ unless the project adopts a versioning policy.
 - Add `dev-coordination` for bounded Pi delegation, named Herdr task tabs and
   panes, and explicit closeout for finished workers. The router selects it
   when asked to delegate or arrange development sessions.
+- Teach `ship` to watch its PR after delivery: fix failing checks, base-branch
+  conflicts, and valid review comments until a human merges or closes it, for
+  up to 7 days. It never merges, and a "watch PR N" request starts there.
 - Add `dev-brief` for cutting source material down to a message-sized ask or
   decision explanation for a developer, and add `shareable-doc-writer` for
   restructuring technical documents without losing detail. Both build on
