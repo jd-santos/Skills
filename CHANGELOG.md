@@ -8,6 +8,8 @@ unless the project adopts a versioning policy.
 
 ### Added
 
+- Add `repo-catch-up` for resuming familiar projects and `repo-summarize` for
+  architecture orientation. Each writes a replaceable offline HTML report.
 - Add `write-alt-text` for accessible image descriptions that preserve visual
   jokes, references, and the key findings in charts.
 - Track Inanna Malick's MIT-licensed `proptest-praxis` skill at a reviewed commit

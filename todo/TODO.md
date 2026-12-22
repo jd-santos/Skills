@@ -31,4 +31,9 @@
 
 - [ ] Trial [`write-alt-text`](../skills/write-alt-text/SKILL.md) with a small vision model. Compare output with and without the skill on a visual joke, a recognizable reference, and an ambiguous reaction image. Check that it preserves the key cue without guessing. [context: small]
 
+- [ ] Trial [`repo-catch-up`](../skills/repo-catch-up/SKILL.md) and
+  [`repo-summarize`](../skills/repo-summarize/SKILL.md) on a familiar project and
+  try orientation on an unfamiliar checkout. Refine from real use.
+  [context: small]
+
 ## P5: Minor

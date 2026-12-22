@@ -16,6 +16,8 @@ preferences.
 | [`work-routing`](skills/work-routing/) | Choose the shortest useful workflow for discovery and implementation. |
 | [`work-contract`](skills/work-contract/) | Reconcile behavior decisions and define useful implementation outcomes in the existing work record. |
 | [`dev-coordination`](skills/dev-coordination/) | Delegate bounded work, name and group Herdr workers, and close or hand them off after review. |
+| [`repo-catch-up`](skills/repo-catch-up/) | Reconstruct where work left off from Git and task records, with an offline HTML report. |
+| [`repo-summarize`](skills/repo-summarize/) | Explain what a repository does and trace how its components work together, with an offline HTML report. |
 | [`repo-commit`](skills/repo-commit/) | Review repository work and stage/commit ready changes when requested, without pushing. |
 | [`ship`](skills/ship/) | Deliver requested work through pushes and pull requests. |
 | [`todo-manager`](skills/todo-manager/) | Create and maintain task entries, work records, metadata, and lifecycle rules. |
@@ -243,6 +245,23 @@ Local review, commits, and delivery are separate requests:
 Project review requirements still apply. There is no generic manual adoption
 review, compulsory spec/ticket pipeline, or automatic delivery after implementation.
 Use the workflow and refine it when real work exposes friction.
+
+### Get oriented or pick work back up
+
+Copy either skill directory from the catalog above, or invoke the skill by name
+if you track this collection. Neither depends on the other.
+
+- **Repo Summarize** (`repo-summarize`): “Show me how this repo works.” Use it
+  for a new or unfamiliar checkout, or when you need to trace a system flow.
+- **Repo Catch Up** (`repo-catch-up`): “Catch me up on this repo.” Use it to
+  return to a familiar project. It reads local Git history and the maintained
+  task list to explain the last meaningful stretch of work and what's queued.
+
+Both save an offline HTML report under
+`${XDG_STATE_HOME:-$HOME/.local/state}/repo-reports/` by default. A new run
+replaces the previous report for that repo and skill, even from a different
+linked worktree. Ask for a named copy if you want to keep a checkpoint. Neither
+skill needs a remote service or changes tracked docs or tasks by default.
 
 ### Skill ownership and optional capabilities
 
