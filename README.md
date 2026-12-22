@@ -25,6 +25,12 @@ preferences.
 | [`changelog-writer`](skills/changelog-writer/) | Write changelog entries and release notes (requires `core-writing`). |
 | [`offgrid-review`](https://github.com/jd-santos/offgrid-review) | Move complex decisions into a portable review workbench. |
 
+### Strategy
+
+| Skill | Purpose |
+| --- | --- |
+| [`strategic-brainstorming`](skills/strategic-brainstorming/) | Develop a defensible point of view, weigh options, and turn the reasoning into action or communication. |
+
 ### Communication
 
 | Skill | Purpose |
