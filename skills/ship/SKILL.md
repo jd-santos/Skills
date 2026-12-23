@@ -33,15 +33,16 @@ If `repo-commit` is unavailable, name the gap and do not substitute a local comm
 2. Load `repo-commit` and apply its read-only inventory and review to establish repository root, work ownership, branch history, tracking, local state, public/private status, and relevant task records. Follow its secret-file and concurrent-work safeguards, including inspection-only sibling worktrees.
 3. For a full shipping or commit-and-push request, use `repo-commit` to validate and commit relevant ready local groups. Leave unclear, unrelated, unfinished, sensitive, or concurrently owned work untouched. Local commit permission comes from this delivery request, not from loading a skill.
 4. For already-committed work, review the actual destination range and validation evidence rather than assuming a clean checkout proves readiness. Recover relevant work-record links/trailers even if an earlier local closeout removed the TODO entry. Do not manufacture an empty commit or recreate a task to deliver it.
-5. Check required review or deployment gates due at the requested delivery boundary using `todo-manager`. Surface outstanding requirements; never manufacture signoff. Generic manual adoption review is not a prerequisite. If task evidence needs an authorized correction commit, use `repo-commit`; if committing is excluded, report the pending correction instead.
+5. Use `todo-manager` to select the authoritative tracker and check required review or deployment gates due at the requested delivery boundary. Honor an explicitly selected or external tracker; do not infer it from a GitHub remote or create a parallel Markdown queue. Surface outstanding requirements; never manufacture signoff. Generic manual adoption review is not a prerequisite. If task evidence needs an authorized correction commit, use `repo-commit`; if committing is excluded, report the pending correction instead.
 
 ### 2. Verify destination and push only requested work
 
 1. Identify branch, upstream, remote default branch, divergence, related worktrees, and existing PR. Use `repo-commit`'s branch decision rules if local preparation needs a branch change. Never guess when branch ownership, base, or remotes conflict.
 2. Show the commits to be delivered and final local status. Account for all commits in the push range, not just those created in this session. Stop if the range includes unapproved or uncertain work, diverges unexpectedly, or belongs to another writer. Ask when the request does not settle scope.
-3. For a direct push to `main` or the remote default branch, summarize exactly what will be pushed and wait for confirmation. Otherwise push the authorized topic branch without another confirmation. Set an upstream only when remote/branch mapping is unambiguous. Never force-push, rewrite shared history, or delete a remote branch without explicit authorization.
-4. For a PR-only request on a branch not published remotely, explain that a push is needed and ask before performing it. A full shipping request already includes the necessary topic-branch push.
-5. On push failure, preserve local commits and verified work completion and report pending delivery. Do not manufacture merge or release evidence or reopen complete work solely because delivery failed.
+3. Before publishing commits or PR text, check the repository's relevant automation and whether closing keywords or merge/board automation would change issue state. Treat `Closes`, `Fixes`, and `Resolves` references as closure requests, not neutral links. Use a non-closing reference unless automation is understood and the final merge itself will satisfy the entire issue and every remaining gate. If automation or completion is uncertain, omit closing keywords and keep the issue open; do not let push, merge, or board movement substitute for verification. Use `todo-manager` for authorized GitHub field updates, rechecking for concurrent edits first.
+4. For a direct push to `main` or the remote default branch, summarize exactly what will be pushed and wait for confirmation. Otherwise push the authorized topic branch without another confirmation. Set an upstream only when remote/branch mapping is unambiguous. Never force-push, rewrite shared history, or delete a remote branch without explicit authorization.
+5. For a PR-only request on a branch not published remotely, explain that a push is needed and ask before performing it. A full shipping request already includes the necessary topic-branch push.
+6. On push failure, preserve local commits and verified work completion and report pending delivery. Do not manufacture merge or release evidence or reopen complete work solely because delivery failed.
 
 ### 3. Create or update the requested PR
 
@@ -57,7 +58,7 @@ Use the repository's default branch as the base unless the request, history, or 
 
 Report commits pushed, PR link or creation blocker, validation/limitations, and remaining local or unrelated work. Keep it short; an unchanged PR with nothing else needing attention can be reported by link alone.
 
-Merge and post-merge cleanup require separate authorization. Verify merge through host state or Git evidence when later requested; squash merges may not preserve commit ancestry. No ceremonial status-only commit is needed to record a merge. Reconcile selected stale records only when needed, using task-management rules.
+Merge and post-merge cleanup require separate authorization. Verify merge through host state or Git evidence when later requested; squash merges may not preserve commit ancestry. Keep GitHub work status distinct from issue open/closed state: a `complete` status does not close an issue, and a closed issue does not prove completion. No ceremonial status-only commit is needed to record a merge. Reconcile selected stale records only when needed, using task-management rules from `todo-manager`.
 
 ## Error handling
 

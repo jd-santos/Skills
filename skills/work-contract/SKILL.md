@@ -1,8 +1,8 @@
 ---
 name: work-contract
-description: Defines behavior contracts and implementation slices from decisions and project evidence. Use when a substantial agreement needs to survive across sessions, when planning a feature, or when the user asks to write a spec, define acceptance criteria, or break work into tasks.
+description: Defines behavior contracts and implementation slices from decisions and project evidence. Use when a substantial agreement needs to survive across sessions, when planning a feature, or when the user asks to write a spec, define acceptance criteria, break work into tasks, or resolve an architectural decision.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   category: workflow
 ---
 
@@ -27,12 +27,12 @@ invoked directly.
    work record, and maintained docs. Read the current conversation and affected
    code and tests. Check existing terms and decisions; name missing evidence
    rather than inventing an agreement. Never read secret-looking files.
-3. When a task workbench exists, load `todo-manager` for record discovery,
-   creation, metadata, and lifecycle. Reuse the matching record. If no work
-   record exists and authorized work warrants a durable home, let `todo-manager`
-   create it using the project's convention and next unused number. It can
-   capture purpose, current scope, and open questions before the contract is
-   ready to implement. Do not duplicate its creation rules here.
+3. When task tracking is in scope, load [`todo-manager`](../todo-manager/SKILL.md)
+   for GitHub-first source selection and all tracker-specific discovery, record
+   creation, metadata, and lifecycle. Respect a declared external source and reuse
+   a matching record. If authorized work needs a durable home, let `todo-manager`
+   create it according to that source's conventions, even before the contract is
+   ready to implement. Do not duplicate tracker rules here.
 4. If `todo-manager` is unavailable, name that gap and ask before replacing its
    task workflow by hand. Otherwise preserve the project's established task
    source and artifact convention. Do not create a second tracker or migrate
@@ -61,6 +61,11 @@ invoked directly.
   an existing, high-enough seam over new seams or implementation-detail tests.
   Discuss a seam only when it materially changes scope, cost, or confidence.
   Say when evidence for a testing approach is missing.
+- When a consequential, hard-to-reverse choice is put forward for approval
+  or accepted, distinguish `Proposed` from `Accepted` and follow
+  the [ADR discovery, drafting, and supersession workflow](../work-routing/references/adr-workflow.md).
+  Keep working decisions in the authoritative task record; the ADR captures the
+  durable rationale and links back to that record.
 - A contract is ready to implement only when consequential behavior is settled
   and the acceptance criteria can be checked with the proposed validation.
   Routine implementation choices may remain open. A behavior-changing unknown
@@ -71,19 +76,18 @@ invoked directly.
 
 - For bounded work, use the established task entry or concise acceptance
   criteria. Do not create `spec.md` solely because this skill was loaded.
-- For substantial or multi-session behavior, default to the work README too.
-  Put the full scope, behavior, scenarios or edge cases, decisions, testing
-  approach, and unresolved questions under stable headings for selective
-  reading. The work README owns status, concise acceptance criteria, the full
-  contract, and the **only execution checklist**.
+- For substantial or multi-session behavior, put the full scope, behavior,
+  scenarios or edge cases, decisions, testing approach, and unresolved questions
+  in the authoritative task record selected by `todo-manager`, under stable
+  headings for selective reading. Keep the contract and its execution checklist
+  with that record; do not prescribe a README or duplicate tracker-specific layout.
 - Attach subject-named detail only for an independently useful reading or
   evidence purpose, or an explicit request. Existing or requested `spec.md`
   and `plan.md` are allowed, not size-triggered defaults. Move detail rather
-  than mirror it. Link to the README's criteria instead of duplicating progress
-  tracking. Preserve useful evidence; do not perform unauthorized migration.
-- Let `todo-manager` own YAML metadata and lifecycle rules. Do not put work-item
-  metadata on supporting documents or unrelated project READMEs. Mark proposed
-  behavior as proposed, not shipped.
+  than mirror it. Link to the task record's criteria instead of duplicating
+  progress tracking. Preserve useful evidence; do not perform unauthorized migration.
+- Let `todo-manager` own tracker metadata and lifecycle rules. Do not put task
+  state on supporting documents. Mark proposed behavior as proposed, not shipped.
 
 ### 4. Decompose only when useful
 
@@ -116,7 +120,8 @@ invoked directly.
    the requested planning deliverable. Do not create an issue or begin
    implementing merely because the contract is written.
 3. During authorized execution, follow the agreed contract and checklist.
-   Update the existing record at meaningful checkpoints through `todo-manager`.
+   Update the authoritative task record at meaningful checkpoints through
+   `todo-manager`.
    Routine technical choices remain agent-owned; material conflicts, new scope,
    or changed delivery commitments return to the user. Do not rewrite the
    contract to match whatever was built.

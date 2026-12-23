@@ -17,6 +17,38 @@ CONTRACT_TEXT = " ".join(CONTRACT.split())
 
 
 class WorkbenchContractTests(unittest.TestCase):
+    def test_backend_references_and_delivery_boundaries(self):
+        refs = ROOT / "skills/todo-manager/references"
+        for name in ("github", "markdown", "workbench"):
+            self.assertIn(f"(references/{name}.md)", MANAGER)
+            self.assertTrue((refs / f"{name}.md").is_file())
+        github = " ".join((refs / "github.md").read_text().split())
+        for phrase in (
+            "one Project per repository",
+            "## Tracking (schema v1)",
+            "omitting keys already stored natively",
+            "exclude secrets, private notes, and session telemetry even with import approval",
+            "Reuse a verified match even after renames",
+            "ask if two queues appear live",
+            "only when the user requests or agrees",
+            "Never translate legacy `complete`",
+            "delivered and verified",
+            "required post-merge validation",
+            "closure as not planned is not completion",
+        ):
+            self.assertIn(phrase, github)
+        markdown = " ".join((refs / "markdown.md").read_text().split())
+        self.assertIn("next unused number", markdown)
+        self.assertIn("omit closing keywords", SHIP)
+
+    def test_github_status_options_preserve_markdown_vocabulary(self):
+        github = (ROOT / "skills/todo-manager/references/github.md").read_text()
+        row = github.split("| Work status |", 1)[1].split("|", 1)[0]
+        legacy = REFERENCE.split("| `status` |", 1)[1].split("|", 1)[0]
+        statuses = re.findall(r"`([a-z_]+)`", row)
+        self.assertEqual(len(statuses), 7)
+        self.assertEqual(statuses, re.findall(r"`([a-z_]+)`", legacy))
+
     def test_metadata_schema_is_lean_and_scoped(self):
         schema = REFERENCE.split("### Work-record YAML\n", 1)[1]
         schema = schema.split("\n## ", 1)[0].split("\n### ", 1)[0]
@@ -56,10 +88,10 @@ class WorkbenchContractTests(unittest.TestCase):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, REFERENCE)
 
-    def test_substantial_contracts_default_to_readme(self):
-        self.assertIn("Substantial or multi-session work still defaults", ROUTER)
-        self.assertIn("For substantial or multi-session behavior, default", CONTRACT)
-        self.assertIn("Length alone does not require", ROUTER)
+    def test_contracts_follow_selected_tracker(self):
+        self.assertIn("authoritative task record", ROUTER)
+        self.assertIn("do not prescribe a README", CONTRACT_TEXT)
+        self.assertIn("durable work README in this backend", MANAGER_TEXT)
         self.assertIn("not size-triggered defaults", CONTRACT)
         self.assertNotIn("that needs detail, write `spec.md`", CONTRACT)
         for source in (" ".join(ROUTER.split()), CONTRACT_TEXT):
@@ -78,9 +110,9 @@ class WorkbenchContractTests(unittest.TestCase):
         self.assertIn("No ceremonial post-merge status commit", MANAGER)
 
     def test_router_delegates_metadata_and_lifecycle(self):
-        self.assertIn("Use `todo-manager` for work-record YAML", ROUTER)
-        self.assertIn("At task entry reconcile only the selected record", ROUTER)
-        self.assertIn("Let `todo-manager` own YAML metadata", CONTRACT)
+        self.assertIn("Delegate tracker selection", ROUTER)
+        self.assertIn("Keep an active existing queue authoritative", ROUTER)
+        self.assertIn("Let `todo-manager` own tracker metadata", CONTRACT)
         self.assertIn("Do not define a second task schema", COMMIT)
         self.assertIn("using task-management rules", SHIP)
 

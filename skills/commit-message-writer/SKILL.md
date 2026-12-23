@@ -98,10 +98,12 @@ Add a body when:
 
 Skip the body when the subject says enough.
 
-### Use work records without copying the task list
+### Use the selected task source without copying its checklist
 
-When a task workbench exists, read only the relevant work README and selected
-supporting records. Use them to recover motivation, consequential decisions,
+Use `todo-manager` to identify the authoritative tracker and relevant issue or
+work record. Honor an explicitly selected or external tracker; do not infer the
+source from a GitHub remote or create a parallel Markdown queue. Read only
+relevant task context. Use it to recover motivation, consequential decisions,
 validation, and limitations. Verify every claim against the staged diff and
 checks actually run; a checked task is not evidence of delivery.
 
@@ -109,14 +111,20 @@ checks actually run; a checked task is not evidence of delivery.
   without the chat or a surviving plan file.
 - For substantial changes, explain the problem, chosen approach, and relevant
   tradeoff. Mention tests or limitations only when useful and accurate.
-- Link a stable repo-relative work record in the body or an optional
-  `Work-Record: todo/work/<name>/README.md` trailer when it adds useful evidence.
-  The link supplements the explanation; it must not replace it.
+- Link the relevant task or a stable repo-relative work record in the body or
+  use an optional `Work-Record: todo/work/<name>/README.md` trailer when it adds
+  useful evidence. The link supplements the explanation; it must not replace it.
+- Use a non-closing issue reference such as `Refs #123` by default. Do not write
+  GitHub closing keywords (`Closes`, `Fixes`, or `Resolves`) unless `ship` has
+  verified the repository's automation and that the final merge itself satisfies
+  the entire issue and every remaining gate. A local commit is not delivery or
+  closure evidence.
 - Do not paste execution checklists, duplicate the changelog, or label local
   commits as merged or released.
-- Writing a message does not authorize task cleanup. `todo-manager` owns the
-  lifecycle rules and `repo-commit` applies local closeout; `ship` owns remote
-  delivery. A message-only request must not edit the queue.
+- Writing a message does not authorize task cleanup. `todo-manager` owns tracker
+  selection and lifecycle rules, `repo-commit` applies local closeout, and `ship`
+  owns requested remote delivery. A message-only request must not edit the
+  tracker.
 
 ### 5. Handle breaking changes and trailers
 

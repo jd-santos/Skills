@@ -41,6 +41,7 @@ index, give substantial work a stable home, and let Git tell the finished story.
 - [Planning and execution workflow](work/006-agent-workflow-integration/README.md)
 - [Developer workflow refinements](work/007-developer-workflow-refinements/README.md)
 - [Development coordination](work/008-development-coordination/README.md)
+- [GitHub task routing](work/009-github-task-routing/README.md)
 
 Each work record owns its status; this map does not mirror it. New or explicitly
 migrated records use YAML `status` with optional `pr`, `blocked_by`, `parent`,

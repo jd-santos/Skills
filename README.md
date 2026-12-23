@@ -298,7 +298,18 @@ one named task tab, with names such as `login-fix` and `login-repro` on the
 panes. The coordinator reports what it closed, what can be closed, and what
 should stay open for follow-up.
 
-### Task workbench
+### Task tracking
+
+For new GitHub tracking, use [Issues and one Project per repository](skills/todo-manager/references/github.md).
+The issue owns the outcome and checklist. Project fields organize work. GitHub
+completion requires delivery and verification, not just a local commit or a
+closed issue. Keep maintained specs and [architecture decisions](skills/work-routing/references/adr-workflow.md)
+in Git. Ask before configuring a Project or importing a backlog.
+
+Declared trackers and active Markdown queues remain authoritative. Missing
+access is not permission to create another tracker.
+
+### Task workbench (Markdown in this repository)
 
 [Todo's introduction](todo/README.md) maps this repository's records. Small work
 stays inline in [TODO](todo/TODO.md); substantial efforts get a stable work README
