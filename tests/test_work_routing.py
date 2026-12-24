@@ -44,9 +44,9 @@ class WorkRoutingSkillTests(unittest.TestCase):
                 self.assertIn(requirement, SKILL)
 
     def test_existing_project_task_conventions_are_preserved(self):
-        self.assertIn("If the project uses or adopts a `todo/` workbench", SKILL)
-        self.assertIn("Preserve other trackers until migration is authorized", SKILL)
-        self.assertIn("the only detailed execution checklist", SKILL)
+        self.assertIn("Respect a declared tracker, including external systems", SKILL)
+        self.assertIn("preserve an active non-GitHub queue until migration is authorized", SKILL)
+        self.assertIn("one detailed execution checklist", SKILL)
         self.assertIn("`work-contract` skill only when it adds value", SKILL)
 
     def test_routes_capabilities_without_forcing_a_pipeline(self):
@@ -55,7 +55,7 @@ class WorkRoutingSkillTests(unittest.TestCase):
             "Select useful capabilities automatically",
             "invoke any capability directly",
             "not a required preamble or a mandatory pipeline",
-            "`todo-manager` owns record creation and lifecycle",
+            "`todo-manager` owns task-source discovery, record creation, tracker operations, and lifecycle",
             "`work-contract` owns behavior synthesis and decomposition",
             "The user asks to create a project, issue, feature, or work record",
             "Return material conflicts and changed commitments to the user",

@@ -24,24 +24,24 @@ class WorkContractSkillTests(unittest.TestCase):
         for requirement in (
             "project's existing tracker",
             "let `todo-manager` create it",
-            "next unused number",
+            "GitHub-first source selection",
             "before the contract is ready to implement",
-            "Do not duplicate its creation rules",
+            "Do not duplicate tracker rules",
             "Do not create a second tracker",
             "If `todo-manager` is unavailable",
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, TEXT)
 
-    def test_substantial_contracts_stay_in_the_authoritative_readme(self):
+    def test_substantial_contracts_stay_in_the_authoritative_record(self):
         for requirement in (
-            "For substantial or multi-session behavior, default to the work README",
-            "only execution checklist",
+            "in the authoritative task record selected by `todo-manager`",
+            "Keep the contract and its execution checklist",
             "Do not create `spec.md` solely",
             "independently useful reading or evidence purpose",
             "not size-triggered defaults",
             "Move detail rather than mirror it",
-            "Let `todo-manager` own YAML metadata",
+            "Let `todo-manager` own tracker metadata",
         ):
             with self.subTest(requirement=requirement):
                 self.assertIn(requirement, TEXT)

@@ -41,6 +41,10 @@ unless the project adopts a versioning policy.
 
 ### Changed
 
+- Default new task tracking to GitHub Issues and one Project per repository.
+  Preserve active trackers, make Markdown import opt-in, and distinguish
+  verified delivery from issue closure. Link consequential decisions to ADRs.
+
 - Relicense the collection from GPL-3.0 to Apache-2.0 so the skills can be
   reused in work and proprietary projects. External tracked skills keep their
   upstream licenses.
